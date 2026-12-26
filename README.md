@@ -1,5 +1,11 @@
 # private-square
 
+<p align="center">
+  <a href="https://private-square.diamondtrash.com/"><img src="docs/live-demo.svg" width="380" alt="Try the live demo on Diamondtrash"></a><br>
+  <strong>For testing only</strong> · Text chat · No file sharing<br>
+  Each room is limited to <strong>3 people</strong>, <strong>30 messages</strong> and <strong>15 minutes</strong>.
+</p>
+
 private-square is an end-to-end encrypted chat room for messages and files. You run it on your own server. People join in a browser with a room ID and a shared secret. Nobody needs an account or an app.
 
 > **For authorized security operations only.** This technical demo may allow encrypted content to pass through corporate proxies without inspection. Read the [disclaimer](client/DISCLAIMER.md) before deploying or using it.
