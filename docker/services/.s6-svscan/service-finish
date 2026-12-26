@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+
+# Let Docker restart the whole container if a service exits unexpectedly.
+if [ "$(s6-svstat -w .)" = true ]; then
+    printf '%s stopped unexpectedly (exit %s, signal %s)\n' "$3" "$1" "$2" >&2
+    touch ../failed
+    exec s6-svscanctl -t ..
+fi

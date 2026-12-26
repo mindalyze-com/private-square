@@ -1,0 +1,75 @@
+/* Detail tokens for every theme other than Evergreen Light, worked out from the core tokens. A theme
+   then only has to set the core tokens (see tokens.css), and may still set any detail token. */
+@layer theme-defaults {
+  :root[data-theme]:not([data-theme='evergreen']) {
+    --tint: color-mix(in oklab, var(--forest) 9%, var(--paper));
+    --well: color-mix(in oklab, var(--forest) 7%, var(--paper));
+    --well-hover: color-mix(in oklab, var(--forest) 13%, var(--paper));
+    --chip: color-mix(in oklab, var(--forest) 10%, var(--paper));
+    --shadow-color: color-mix(in srgb, var(--text) 25%, transparent);
+    --hero-glow: color-mix(in oklab, var(--forest) 75%, var(--mint));
+    --hero-text: var(--on-accent);
+    --hero-muted: color-mix(in oklab, var(--on-accent) 82%, var(--deep));
+    --banner-text: var(--hero-text);
+    --banner-glow: var(--hero-glow);
+    --input-line: color-mix(in oklab, var(--text) 32%, var(--paper));
+    --danger-soft: color-mix(in oklab, var(--danger) 75%, var(--paper));
+    --meter-off: var(--line);
+    --meter-fair: var(--warning);
+    --meter-good: color-mix(in oklab, var(--forest) 65%, var(--paper));
+    --accent-hover: color-mix(in oklab, var(--forest) 85%, var(--text));
+    --signin-glow: color-mix(in oklab, var(--forest) 10%, var(--bg));
+    --room-bg: var(--bg);
+    --invite-bg: var(--tint);
+    --invite-line: var(--line);
+    --invite-hover: var(--well-hover);
+    --scrollbar: color-mix(in srgb, var(--muted) 60%, transparent);
+    --dots: color-mix(in srgb, var(--text) 7%, transparent);
+    --note-line: color-mix(in oklab, var(--warning) 35%, var(--paper));
+    --note-bg: color-mix(in oklab, var(--warning) 10%, var(--paper));
+    --note-text: var(--warning);
+    --art-back: color-mix(in oklab, var(--forest) 40%, var(--paper));
+    --art-shadow: transparent;
+    --date-bg: var(--paper);
+    --bubble-text: var(--text);
+    --bubble-line: var(--line);
+    --bubble-shadow: transparent;
+    --own-text: var(--on-accent);
+    --own-muted: color-mix(in oklab, var(--on-accent) 75%, var(--forest));
+    --own-icon: var(--on-accent);
+    --own-veil: color-mix(in srgb, var(--on-accent) 12%, transparent);
+    --own-action: color-mix(in oklab, var(--on-accent) 85%, var(--forest));
+    --own-track: color-mix(in oklab, var(--on-accent) 30%, var(--forest));
+    --own-link: var(--on-accent);
+    --track: var(--line);
+    --field-bg: var(--paper);
+    --field-line: var(--input-line);
+    --field-focus: var(--focus);
+    --placeholder: var(--muted);
+    --drop-veil: color-mix(in srgb, var(--bg) 85%, transparent);
+    --send-off-text: var(--muted);
+    --send-off-bg: var(--well);
+    --command-bg: var(--well);
+    --command-hover: var(--well-hover);
+    --sheet-shadow: color-mix(in srgb, black 30%, transparent);
+    --backdrop: color-mix(in srgb, black 45%, transparent);
+    --popover-shadow: color-mix(in srgb, black 35%, transparent);
+    --popover-backdrop: color-mix(in srgb, black 30%, transparent);
+    --tab-shadow: transparent;
+    --float-shadow: transparent;
+    --switch-off: var(--input-line);
+    --risk-line: var(--note-line);
+    --risk-bg: var(--note-bg);
+    --risk-text: var(--text);
+    --calm-text: var(--text);
+    --qr-veil: color-mix(in srgb, var(--paper) 50%, transparent);
+    --invite-card-line: var(--line);
+    --invite-card-bg: var(--well);
+    --avatar-1: var(--well);
+    --avatar-2: var(--well);
+    --avatar-2-text: var(--forest);
+    --avatar-3: var(--well);
+    --avatar-3-text: var(--forest);
+    --leave: var(--danger);
+  }
+}

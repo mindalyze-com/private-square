@@ -1,0 +1,198 @@
+/* Amber 84: an amber monochrome terminal. VT323 throughout, square corners, double-line panels,
+   inverse video for primary actions and selections. No motion, no scanlines. */
+@layer theme {
+  :root[data-theme='amber-84'] {
+    --vt: 'VT323', ui-monospace, monospace;
+    --sans: var(--vt);
+    --serif: var(--vt);
+    --mono: var(--vt);
+    --text: #ffb000;
+    --muted: #c08a20;
+    --bg: #140c02;
+    --paper: #1b1204;
+    --line: #7a5200;
+    --forest: #ffb000;
+    --deep: #1b1204;
+    --mint: #ffc94d;
+    --on-accent: #140c02;
+    --danger: #ff6a3d;
+    --warning: #ffd36b;
+    --focus: #ffd36b;
+    --glow: 0 0 3px #ffb00040;
+
+    --well: #261905;
+    --well-hover: #33220a;
+    --tint: #261905;
+    --chip: #261905;
+    --hero-text: #ffb000;
+    --hero-muted: #c08a20;
+    --input-line: #906200;
+    --field-bg: #100a02;
+    --field-focus: #ffb000;
+    --accent-hover: #ffc94d;
+    --online: #ffb000;
+    --offline: #ff6a3d;
+    --scrollbar: #7a5200;
+    --own-text: #ffb000;
+    --own-muted: #c08a20;
+    --own-icon: #ffb000;
+    --own-veil: #ffb00014;
+    --own-link: #ffb000;
+    --own-track: #4a3000;
+    --own-action: transparent;
+    --track: #4a3000;
+    --meter-off: #33220a;
+    --meter-good: #c08a20;
+    --switch-off: #33220a;
+    --switch-knob: #c08a20;
+    --knob-shadow: transparent;
+    --note-line: #7a5200;
+    --note-bg: #211606;
+    --note-text: #ffd36b;
+    --risk-text: #ffd36b;
+    --art-back: #7a5200;
+    --viewer-bg: #0c0701;
+    --viewer-backdrop: #0c0701e6;
+    --viewer-text: #ffb000;
+    --viewer-muted: #c08a20;
+    --viewer-hint: #c08a20;
+    --viewer-line: #7a5200;
+    --viewer-veil: transparent;
+    --viewer-hover: #261905;
+    --viewer-error: #ff7a4a;
+    --code-bg: #100a02;
+    --code-text: #ffb000;
+    --qr-bg: #fff;
+    --qr-veil: #ffffffb3;
+    --sheet-shadow: transparent;
+    --backdrop: #0c0701b3;
+    --drop-veil: #140c02e6;
+    --scan-frame: #ffb000;
+
+    font-size-adjust: ex-height .5;
+    color-scheme: dark;
+
+    /* VT323 is small for its size: scale every font to about 1.25x by x-height. The font shorthand
+       in the base styles resets this, so set it on every element. */
+    & *, & *::before, & *::after { font-size-adjust: ex-height .5; border-radius: 0; }
+    & :is(.brand, .intro h1, .site-entry h1, .sheet-head h2) { text-shadow: var(--glow); }
+    & .byline, & .bubble time, & .checksum-toggle { font-size: 14px; }
+    & .bubble:not(.attachment) { font-size: 17px; }
+    & ::selection { background: #ffb000; color: #140c02; text-shadow: none; }
+    & code, & kbd, & pre, & samp { font-family: var(--mono); }
+    & .code { font-size: 15px; }
+
+    /* Type: one face, no faux bold; capitals for labels and actions. */
+    & .brand, & .intro h1, & .site-entry h1, & .empty h2, & .sheet-head h2, & .room-title h1 { letter-spacing: 0; }
+    & .brand, & .sheet-head h2, & .theme-menu-title, & label, & summary, & .room-options, & .byline, & .date-line,
+    & .primary, & .secondary, & .text-btn, & .small, & .file-action, & .leave, & .theme-btn,
+    & .invite-tabs button, & .sheet-section h3, & .checksum-toggle, & .hold-row strong { text-transform: uppercase; }
+    & .hold-row small { text-transform: none; }
+    & .primary, & .send-btn, & .theme-option[aria-checked='true'], & .invite-tabs [aria-selected='true'],
+    & .own .bubble, & .lobby-choices button[aria-pressed='true'] { text-shadow: none; }
+
+    /* Surfaces: double-line panels and sheets, thin lines elsewhere, no soft shadows. */
+    & .panel, & .lobby { border: 3px double var(--forest); box-shadow: none; }
+    & .lobby, & .site-entry { box-shadow: 10px 10px 0 #ffb00014; }
+    & .intro { background: none; border-right: 3px double var(--line); }
+    & .entry-emblem .mark { color: var(--forest); }
+    & :is(.intro, .sign-in-banner)::before { transform: none; border: 3px double; outline-offset: 12px; }
+    & .lobby-choices { background: transparent; }
+    & .sign-in-page { background: none; }
+    & .sign-in-banner { background: none; border-bottom: 3px double var(--line); }
+    & .top, & .room-head { border-bottom: 3px double var(--line); }
+    & .composer { border-top: 3px double var(--line); }
+    & .room-brand { border-right-color: var(--line); }
+    & .stream { background-image: none; }
+
+    /* Fields */
+    & input:not([type='file'], [type='checkbox']), & select { background: var(--field-bg); }
+    & input:not([type='file'], [type='checkbox']):focus {
+      border-color: var(--field-error, var(--forest));
+      outline: 2px solid var(--field-error, var(--forest)); outline-offset: -2px;
+    }
+    & input::placeholder { color: var(--placeholder); }
+    & .remember input {
+      appearance: none; width: 18px; height: 18px; border: 1px solid var(--forest); background: var(--field-bg); cursor: pointer;
+    }
+    & .remember input:checked {
+      background: var(--forest) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23140c02' d='M1 4h1v1h1v1h1V5h1V4h1V3h1V2H6v1H5v1H4v1H3V4H2V3H1z'/%3E%3C/svg%3E") center / 12px no-repeat;
+    }
+    & .compose-row { border-color: var(--input-line); box-shadow: none; }
+    & .compose-row:has(textarea:focus) { border-color: var(--forest); box-shadow: inset 0 0 0 1px var(--forest); }
+
+    /* Buttons: inverse video for primary, outlined for secondary. */
+    & .primary, & .send-btn { background: var(--forest); color: var(--on-accent); }
+    & .secondary, & .invite-btn, & .file-action { border: 1px solid var(--forest); background: transparent; color: var(--forest); }
+    & .invite-btn { background: var(--well); }
+    & .room-head .connection-status { border-color: transparent; }
+    & .room-head .connection-status:hover:enabled { color: var(--forest); background: var(--well); }
+    & .room-head .connection-status[aria-expanded='true'] { background: var(--well); color: var(--forest); }
+    & .room-head .theme-btn[aria-expanded='true'] { color: var(--forest); background: var(--well); }
+    & .secondary:hover:enabled, & .invite-btn:hover:enabled, & .file-action:hover:enabled,
+    & .room-head .secondary[aria-expanded='true'],
+    & .theme-btn:hover { background: var(--forest); color: var(--on-accent); text-shadow: none; }
+    & .lobby-choices button[aria-pressed='true'] { background: var(--forest); border-color: var(--forest); color: var(--on-accent); }
+    & .icon-btn:hover:enabled { background: var(--well); }
+    & .send-btn:disabled { color: var(--muted); background: var(--well); }
+    & .text-btn, & .small, & .checksum-toggle { text-underline-offset: 3px; }
+    & .theme-btn { border-color: var(--forest); background: transparent; }
+
+    /* Messages */
+    & .date-line { border-color: var(--line); background: var(--bg); }
+    & .bubble { border-color: var(--line); }
+    /* Own messages: a dark card with a solid amber edge, calmer than full inverse. */
+    & .own .bubble { background: var(--well); border-color: var(--forest); box-shadow: inset -3px 0 var(--forest); }
+    & .message.failed .bubble { border-color: var(--danger); }
+    /* One rule per engine: an unknown pseudo-element drops the whole selector list. */
+    & progress::-webkit-progress-bar, & progress::-webkit-progress-value { border-radius: 0; }
+    & progress::-moz-progress-bar { border-radius: 0; }
+    & .file-icon { border: 1px solid var(--line); }
+    & .image-open { border: 1px solid var(--line); }
+    & .command-option code { color: var(--forest); }
+    & .command-hint, & .tray-item, & .fetch-progress { border-color: var(--line); }
+    & .drop-zone div { border-color: var(--forest); }
+    & .empty-art b::after { background: var(--bg); box-shadow: 9px 0 var(--bg), 18px 0 var(--bg); }
+
+    /* Sheets */
+    & .sheet { border-left: 3px double var(--forest); box-shadow: none; }
+    & .sheet-head { border-bottom: 3px double var(--line); }
+    & .sheet-section + .sheet-section { border-top: 1px dashed var(--line); }
+    & .copy-value, & .key-field, & .id-row, & .link-field { border: 1px solid var(--line); }
+    & .link-field .copy-value { border: 0; }
+    & .invite-tabs { border: 1px solid var(--line); }
+    & .invite-tabs [aria-selected='true'] { background: var(--forest); color: var(--on-accent); box-shadow: none; }
+    & .switch { border: 1px solid var(--line); }
+    & .switch::before { top: 2px; left: 2px; }
+    & .switch:checked { border-color: var(--forest); }
+    & .switch:checked::before { background: var(--on-accent); }
+    & .qr-box { border: 3px double var(--forest); }
+    & .qr-enlarge { border-color: var(--forest); color: var(--forest); }
+    & .qr-reveal small { color: var(--on-accent); text-shadow: none; }
+    & .invite-card, & .invite-note { border-color: var(--line); }
+    & .avatar { border: 1px solid var(--line); }
+
+    /* Viewer: images stay untouched, inside a thin frame. */
+    & .viewer-head { border-bottom: 1px solid var(--line); }
+    & .viewer-foot .text-btn { color: var(--forest); }
+    & .text-view { border: 1px solid var(--line); }
+
+    /* Theme chooser */
+    & .theme-option[aria-checked='true'] { background: var(--forest); color: var(--on-accent); }
+    & .theme-option[aria-checked='true'] small { color: var(--on-accent); }
+    & .theme-option[aria-checked='true'] > .icon { color: var(--on-accent); }
+    & .theme-option:hover:not([aria-checked='true']) { background: var(--well); }
+    & .theme-swatch { border-color: var(--line); }
+
+    /* Lobby popovers */
+    & .lobby-popover { border: 3px double var(--forest); border-radius: 0; }
+    & .lobby-popover-head h2 { text-transform: uppercase; }
+    @media (max-width: 680px), (max-height: 500px) and (width <= 960px) {
+      & .intro { border-right: 0; border-bottom: 3px double var(--line); }
+    }
+    @media (max-width: 680px) {
+      & .sheet { border: 0; border-top: 3px double var(--forest); }
+      & .lobby, & .site-entry { box-shadow: none; }
+    }
+  }
+}

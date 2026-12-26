@@ -1,0 +1,12 @@
+/build/
+node_modules/
+dist/
+*.p12
+.DS_Store
+/.env
+/docker/.env
+/docker/logs/
+/server/target/
+/.claude/settings.local.json
+/crypto/target/
+/client/generated/

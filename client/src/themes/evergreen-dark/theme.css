@@ -1,0 +1,59 @@
+@layer theme {
+  :root[data-theme='evergreen-dark'] {
+    color-scheme: dark;
+    --text: #e6efe6;
+    --muted: #afc0b4;
+    --bg: #111a16;
+    --paper: #1a2721;
+    --line: #34473d;
+    --forest: #a4cfae;
+    --deep: #142b23;
+    --on-accent: #14291f;
+    --danger: #ffb4a6;
+    --warning: #f5c581;
+    --focus: #96cfae;
+
+    --shadow-color: #0008;
+    --hero-glow: #203f37;
+    --mint: #b9e6c8;
+    --avatar-2: #373545;
+    --avatar-2-text: #d4c7fa;
+    --avatar-3: #423628;
+    --avatar-3-text: #f4cf9b;
+    --bubble-shadow: #0003;
+    --hero-text: var(--text);
+    --hero-muted: #c3d8ca;
+    --accent-hover: #b9dec0;
+    --input-line: #648073;
+    --signin-glow: #202f27;
+    --online: #8dcca3;
+    --offline: var(--warning);
+    --art-back: #354f42;
+    --own-bg: #265344;
+    --invite-bg: var(--own-bg);
+    --invite-line: #426d57;
+    --invite-hover: #315d4b;
+    --own-text: var(--text);
+    --own-muted: #bfd3c5;
+    --own-icon: var(--mint);
+    --own-veil: #ffffff14;
+    --own-action: #395d4d;
+    --own-track: #163328;
+    --own-link: var(--mint);
+    --field-bg: #16221c;
+    --switch-off: #4f675c;
+    --qr-veil: #ffffffbd;
+
+    & :is(.lobby-choices [aria-pressed='true'], .invite-tabs [aria-selected='true'], .theme-option[aria-checked='true']) {
+      background: var(--own-bg); color: var(--text); box-shadow: inset 0 0 0 1px var(--input-line);
+    }
+    & .theme-option[aria-checked='true'] small { color: var(--own-muted); }
+    & .own .bubble { background: var(--own-bg); border-color: #426d57; }
+    & .own.failed .bubble { border-color: var(--danger); }
+    & :is(.file-action, .command-option code) { color: var(--forest); }
+    & .invite-btn, & .room-head .secondary[aria-expanded='true'], & .own .file-action { color: var(--mint); }
+    & .empty-art b::after { background: var(--on-accent); box-shadow: 9px 0 var(--on-accent), 18px 0 var(--on-accent); }
+    & .switch:checked::before { background: var(--on-accent); }
+    & .qr-reveal small { color: var(--on-accent); }
+  }
+}

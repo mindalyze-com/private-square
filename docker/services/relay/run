@@ -1,0 +1,4 @@
+#!/bin/sh
+unset PS_TLS_CERT PS_TLS_KEY PS_WEB_DIR
+export PS_BIND=127.0.0.1 PS_PORT=8787 PS_INTERNAL_HTTP=1
+exec s6-applyuidgid -u 10001 -g 10001 -G '' /app/private-square >"$PS_LOG_PIPE"

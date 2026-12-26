@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#" itemscope itemtype="https://schema.org/WebApplication">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+    <meta name="theme-color" content="#fbfbf8">
+    <title>Private Square | Encrypted chat and file sharing</title>
+    <meta name="description" content="Start a private room for end-to-end encrypted chat and file sharing in your browser. Invite people with a link or QR code. No account required.">
+    <link rel="canonical" href="/" vite-ignore>
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Private Square">
+    <meta property="og:title" content="Private Square" itemprop="name">
+    <meta property="og:description" content="Start a private room for end-to-end encrypted chat and file sharing in your browser. Invite people with a link or QR code. No account required." itemprop="description">
+    <meta property="og:url" content="/" itemprop="url">
+    <meta property="og:image" content="/src/assets/share-preview.jpg" itemprop="image">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Private Square logo on an evergreen background">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- Structured data for search engines, on the <html> element above. -->
+    <meta itemprop="applicationCategory" content="CommunicationApplication">
+    <meta itemprop="operatingSystem" content="Any">
+    <meta itemprop="browserRequirements" content="Requires JavaScript">
+    <meta itemprop="isAccessibleForFree" content="true">
+    <!-- Filled in by the Docker build (client-web stage) and shown in the app. -->
+    <meta name="ps-version" content="">
+    <meta name="ps-commit" content="">
+    <meta name="ps-built" content="">
+    <meta name="ps-protocol" content="2">
+    <!-- The theme for people who have not picked one. Set by PS_DEFAULT_THEME in the Docker build. -->
+    <meta name="ps-default-theme" content="">
+    <link rel="icon" type="image/svg+xml" href="/src/assets/private-square-logo.svg?inline">
+  </head>
+  <body>
+    <noscript>
+      <main>
+        <h1>Private Square</h1>
+        <p>End-to-end encrypted chat and file sharing in your browser.</p>
+        <p>Enable JavaScript to start or join a room.</p>
+      </main>
+    </noscript>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

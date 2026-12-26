@@ -1,0 +1,63 @@
+# Private Square from the published Docker Hub image, for a NAS or any other server.
+# This file stands alone: copy it into an empty folder and run `docker compose up -d`
+# there. Nothing is built locally. Settings go in a `.env` file next to it; see
+# "Run on a NAS" in docs/operations.md.
+name: private-square
+services:
+  app:
+    image: "docker.io/wauwau0977/private-square:${PS_IMAGE_TAG:-latest}"
+    # Check Docker Hub at every `docker compose up`, so the newest image is used.
+    pull_policy: always
+    environment:
+      PS_SITE_KEY: "${PS_SITE_KEY:-}"
+      PS_ROOM_INVITES_ONLY: "${PS_ROOM_INVITES_ONLY:-}"
+      PS_LOG_ARCHIVE_DAYS: "${PS_LOG_ARCHIVE_DAYS:-}"
+      PS_TLS_CUSTOM: "${PS_TLS_DIR:+1}"
+      PS_TLS_NAME: "${PS_TLS_NAME:-localhost}"
+      PS_TLS_IP: "${PS_LISTEN_IP:-}"
+      PS_TRUSTED_PROXIES: "${PS_TRUSTED_PROXIES:-}"
+      PS_LOG_CLIENT_IPS: "${PS_LOG_CLIENT_IPS:-1}"
+      PS_LOG_LEVEL: "${PS_LOG_LEVEL:-info}"
+      RUST_LOG: "${RUST_LOG:-}"
+      PS_DEMO_MODE: "${PS_DEMO_MODE:-}"
+      PS_MAX_ROOM_MEMBERS: "${PS_MAX_ROOM_MEMBERS:-}"
+      PS_ROOM_LIFETIME_MINUTES: "${PS_ROOM_LIFETIME_MINUTES:-}"
+      PS_MAX_ROOM_MESSAGES: "${PS_MAX_ROOM_MESSAGES:-}"
+      PS_MAX_MESSAGE_BYTES: "${PS_MAX_MESSAGE_BYTES:-}"
+      PS_MAX_CREATED_ROOMS: "${PS_MAX_CREATED_ROOMS:-}"
+      PS_MAX_CREATED_ROOMS_PER_HOUR: "${PS_MAX_CREATED_ROOMS_PER_HOUR:-}"
+      PS_MAX_ROOMS: "${PS_MAX_ROOMS:-}"
+      PS_FILE_SHARING: "${PS_FILE_SHARING:-}"
+      PS_MAX_FILE_SIZE: "${PS_MAX_FILE_SIZE:-}"
+      # Remote downloads default to on for sites with a key outside demo mode.
+      PS_REMOTE_FETCH: "${PS_REMOTE_FETCH:-}"
+      PS_REMOTE_FETCH_MAX_SIZE: "${PS_REMOTE_FETCH_MAX_SIZE:-}"
+      PS_REMOTE_FETCH_TRANSFERS: "${PS_REMOTE_FETCH_TRANSFERS:-}"
+      PS_REMOTE_FETCH_PER_USER: "${PS_REMOTE_FETCH_PER_USER:-}"
+      PS_REMOTE_FETCH_MINUTES: "${PS_REMOTE_FETCH_MINUTES:-}"
+      PS_REMOTE_FETCH_ALLOW_NETWORKS: "${PS_REMOTE_FETCH_ALLOW_NETWORKS:-}"
+    ports:
+      # HTTPS for browsers on the network. Set PS_LISTEN_IP to the NAS's LAN address to
+      # publish it on that address only and add the address to the test certificate.
+      - "${PS_LISTEN_IP:-0.0.0.0}:${PS_HTTPS_PORT:-8443}:8443"
+      # Plain HTTP for a reverse proxy on the NAS itself. It stays on loopback unless
+      # PS_HTTP_LISTEN_IP says otherwise.
+      - "${PS_HTTP_LISTEN_IP:-127.0.0.1}:${PS_HTTP_PORT:-8080}:80"
+    volumes:
+      - "${PS_LOG_DIR:-./logs}:/var/log/private-square"
+      # To use your own certificate, set PS_TLS_DIR and uncomment this mount.
+      # - "${PS_TLS_DIR}:/tls:ro"
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: "${PS_MEMORY_LIMIT:-512m}"
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Nginx and the relay each need one open file per connection.
+    ulimits:
+      nofile: 65536
+    restart: unless-stopped
+    stop_grace_period: 12s

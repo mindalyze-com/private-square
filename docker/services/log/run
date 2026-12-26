@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+umask 077
+
+log_dir=/var/log/private-square
+mkdir -p "$log_dir/archive"
+ln -sfn archive/current "$log_dir/private-square.log"
+
+# In age-based mode the s6 processor moves completed rotations to history
+# before s6 applies its file and size limits to the rotation directory.
+if [ -n "${PS_LOG_ARCHIVE_DAYS:-}" ]; then
+    case "$PS_LOG_ARCHIVE_DAYS" in
+        0*|*[!0-9]*|??????*) echo 'PS_LOG_ARCHIVE_DAYS must be 1 to 99999.' >&2; exit 1 ;;
+    esac
+    mkdir -p "$log_dir/archive/history"
+    exec s6-log -b -p R86400 s10485760 \
+        '?/etc/private-square/services/log/retain-archives' "$log_dir/archive" <"$PS_LOG_PIPE"
+fi
+
+# Rotate daily or near 10 MiB. Keep up to 30 archives and 100 MiB of archived data.
+exec s6-log -b -p R86400 s10485760 n30 S104857600 \
+    '?/etc/private-square/services/log/compress-archives' "$log_dir/archive" <"$PS_LOG_PIPE"

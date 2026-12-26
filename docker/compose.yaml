@@ -1,0 +1,69 @@
+name: private-square
+services:
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: app
+      # The commit and build time shown in the app; scripts/build-info.sh sets them.
+      args:
+        PS_COMMIT: "${PS_COMMIT:-}"
+        PS_BUILD_TIME: "${PS_BUILD_TIME:-}"
+        # Theme for people who have not picked one; see docs/themes.md.
+        PS_DEFAULT_THEME: "${PS_DEFAULT_THEME:-}"
+    environment:
+      PS_SITE_KEY: "${PS_SITE_KEY:-}"
+      PS_ROOM_INVITES_ONLY: "${PS_ROOM_INVITES_ONLY:-}"
+      PS_LOG_ARCHIVE_DAYS: "${PS_LOG_ARCHIVE_DAYS:-}"
+      PS_TLS_CUSTOM: "${PS_TLS_DIR:+1}"
+      PS_TLS_NAME: "${PS_TLS_NAME:-localhost}"
+      PS_TLS_IP: "${PS_LISTEN_IP:-127.0.0.1}"
+      PS_TRUSTED_PROXIES: "${PS_TRUSTED_PROXIES:-}"
+      PS_LOG_CLIENT_IPS: "${PS_LOG_CLIENT_IPS:-1}"
+      PS_LOG_LEVEL: "${PS_LOG_LEVEL:-info}"
+      RUST_LOG: "${RUST_LOG:-}"
+      PS_DEMO_MODE: "${PS_DEMO_MODE:-}"
+      PS_MAX_ROOM_MEMBERS: "${PS_MAX_ROOM_MEMBERS:-}"
+      PS_ROOM_LIFETIME_MINUTES: "${PS_ROOM_LIFETIME_MINUTES:-}"
+      PS_MAX_ROOM_MESSAGES: "${PS_MAX_ROOM_MESSAGES:-}"
+      PS_MAX_MESSAGE_BYTES: "${PS_MAX_MESSAGE_BYTES:-}"
+      PS_MAX_CREATED_ROOMS: "${PS_MAX_CREATED_ROOMS:-}"
+      PS_MAX_CREATED_ROOMS_PER_HOUR: "${PS_MAX_CREATED_ROOMS_PER_HOUR:-}"
+      PS_MAX_ROOMS: "${PS_MAX_ROOMS:-}"
+      PS_FILE_SHARING: "${PS_FILE_SHARING:-}"
+      PS_MAX_FILE_SIZE: "${PS_MAX_FILE_SIZE:-}"
+      # Remote downloads default to on for sites with a key outside demo mode.
+      PS_REMOTE_FETCH: "${PS_REMOTE_FETCH:-}"
+      PS_REMOTE_FETCH_MAX_SIZE: "${PS_REMOTE_FETCH_MAX_SIZE:-}"
+      PS_REMOTE_FETCH_TRANSFERS: "${PS_REMOTE_FETCH_TRANSFERS:-}"
+      PS_REMOTE_FETCH_PER_USER: "${PS_REMOTE_FETCH_PER_USER:-}"
+      PS_REMOTE_FETCH_MINUTES: "${PS_REMOTE_FETCH_MINUTES:-}"
+      PS_REMOTE_FETCH_ALLOW_NETWORKS: "${PS_REMOTE_FETCH_ALLOW_NETWORKS:-}"
+    ports:
+      # HTTPS for browsers. Set PS_LISTEN_IP to the host's LAN address to serve other devices.
+      - "${PS_LISTEN_IP:-127.0.0.1}:${PS_HTTPS_PORT:-8443}:8443"
+      # Plain HTTP for a reverse proxy on this host or local use. A site key typed over it
+      # travels unencrypted, so it stays on loopback unless PS_HTTP_LISTEN_IP says otherwise.
+      - "${PS_HTTP_LISTEN_IP:-127.0.0.1}:${PS_HTTP_PORT:-8080}:80"
+    volumes:
+      - "${PS_LOG_DIR:-./logs}:/var/log/private-square"
+      - type: bind
+        source: ${PS_TLS_DIR:-./tls}
+        target: /tls
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: "${PS_MEMORY_LIMIT:-512m}"
+    logging:
+      driver: local
+      options:
+        max-size: "10m"
+        max-file: "3"
+    # Nginx and the relay each need one open file per connection.
+    ulimits:
+      nofile: 65536
+    restart: unless-stopped
+    stop_grace_period: 12s
